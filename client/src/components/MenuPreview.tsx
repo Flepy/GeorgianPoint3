@@ -1,11 +1,13 @@
 import { UtensilsCrossed, Wine, Cake } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function MenuPreview() {
+  const { t } = useLanguage();
   const menuCategories = [
     {
       icon: <UtensilsCrossed className="w-10 h-10 text-gold mb-4" />,
-      title: "Traditional Mains",
-      description: "Authentic Georgian dishes including khachapuri, khinkali, and mtsvadi",
+      title: t('traditionalMains'),
+      description: t('traditionalMainsDesc'),
       items: [
         "Khachapuri Adjarian • $18",
         "Khinkali (8 pcs) • $16",
@@ -15,8 +17,8 @@ export default function MenuPreview() {
     },
     {
       icon: <Wine className="w-10 h-10 text-gold mb-4" />,
-      title: "Premium Wines",
-      description: "Curated selection of Georgian wines and international vintages",
+      title: t('premiumWines'),
+      description: t('premiumWinesDesc'),
       items: [
         "Saperavi Red Wine • $45",
         "Rkatsiteli White • $38",
@@ -26,8 +28,8 @@ export default function MenuPreview() {
     },
     {
       icon: <Cake className="w-10 h-10 text-gold mb-4" />,
-      title: "Desserts & More",
-      description: "Traditional sweets and contemporary creations",
+      title: t('desserts'),
+      description: t('dessertsDesc'),
       items: [
         "Churchkhela • $12",
         "Georgian Honey Cake • $14",
@@ -40,9 +42,9 @@ export default function MenuPreview() {
   return (
     <section id="menu" className="py-20 bg-dark-bg">
       <div className="container mx-auto px-6 text-center">
-        <h2 className="text-4xl md:text-5xl font-playfair font-bold text-gold mb-4">Our Signature Menu</h2>
+        <h2 className="text-4xl md:text-5xl font-playfair font-bold text-gold mb-4">{t('menuTitle')}</h2>
         <p className="text-gray-300 text-xl mb-12 max-w-2xl mx-auto">
-          Discover the rich culinary heritage of Georgia through our carefully crafted dishes
+          {t('menuSubtitle')}
         </p>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
@@ -61,7 +63,7 @@ export default function MenuPreview() {
         </div>
         
         <button className="bg-gold text-dark-bg px-8 py-3 rounded-full hover:bg-yellow-500 transition-colors duration-300 font-medium text-lg hover-scale">
-          View Full Menu
+          {t('viewFullMenu')}
         </button>
       </div>
     </section>

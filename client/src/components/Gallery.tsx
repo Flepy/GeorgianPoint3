@@ -1,6 +1,8 @@
 import { Search } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Gallery() {
+  const { t } = useLanguage();
   const galleryImages = [
     {
       src: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400",
@@ -32,9 +34,9 @@ export default function Gallery() {
     <section id="gallery" className="py-20 bg-dark-gray">
       <div className="container mx-auto px-6">
         <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-gold mb-4">Gallery</h2>
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-gold mb-4">{t('galleryTitle')}</h2>
           <p className="text-gray-300 text-xl max-w-2xl mx-auto">
-            Experience the atmosphere and cuisine that awaits you
+            {t('gallerySubtitle')}
           </p>
         </div>
         

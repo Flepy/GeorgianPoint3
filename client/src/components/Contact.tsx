@@ -1,21 +1,23 @@
 import { MapPin, Clock, Phone, Map } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Contact() {
+  const { t } = useLanguage();
   const contactInfo = [
     {
       icon: <MapPin className="w-6 h-6 text-white" />,
-      title: "Location",
-      content: "Landau 14, Baku, Azerbaijan"
+      title: t('locationTitle'),
+      content: t('location')
     },
     {
       icon: <Clock className="w-6 h-6 text-white" />,
-      title: "About Us",
-      content: "Daily 12:00 - 01:00"
+      title: t('aboutUsTitle'),
+      content: t('hours')
     },
     {
       icon: <Phone className="w-6 h-6 text-white" />,
-      title: "Contact Us",
-      content: "+994 50 997 06 06"
+      title: t('contactUsTitle'),
+      content: t('phone')
     }
   ];
 
@@ -23,9 +25,9 @@ export default function Contact() {
     <section id="contact" className="py-20 bg-dark-bg">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-gold mb-4">Contact Us</h2>
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-gold mb-4">{t('contactTitle')}</h2>
           <p className="text-gray-300 text-xl max-w-2xl mx-auto">
-            Ready to experience authentic Georgian cuisine? Get in touch with us
+            {t('contactSubtitle')}
           </p>
         </div>
         
@@ -44,10 +46,10 @@ export default function Contact() {
         {/* Map Placeholder */}
         <div className="bg-dark-gray rounded-lg p-8 text-center">
           <Map className="w-16 h-16 text-gold mx-auto mb-4" />
-          <h3 className="text-2xl font-playfair font-bold text-gold mb-4">Find Us</h3>
-          <p className="text-gray-300 mb-6">Located in the heart of Baku, easily accessible by public transport</p>
+          <h3 className="text-2xl font-playfair font-bold text-gold mb-4">{t('findUs')}</h3>
+          <p className="text-gray-300 mb-6">{t('findUsDesc')}</p>
           <button className="bg-gold text-dark-bg px-8 py-3 rounded-full hover:bg-yellow-500 transition-colors duration-300 font-medium hover-scale">
-            Get Directions
+            {t('getDirections')}
           </button>
         </div>
       </div>

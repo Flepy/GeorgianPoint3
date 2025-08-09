@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Globe } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Navigation() {
+  const { language, setLanguage, t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -33,22 +35,27 @@ export default function Navigation() {
           
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <button onClick={() => scrollToSection('home')} className="text-white hover:text-gold transition-colors duration-300">Home</button>
-            <button onClick={() => scrollToSection('about')} className="text-white hover:text-gold transition-colors duration-300">About Us</button>
-            <button onClick={() => scrollToSection('menu')} className="text-white hover:text-gold transition-colors duration-300">Menu</button>
-            <button onClick={() => scrollToSection('gallery')} className="text-white hover:text-gold transition-colors duration-300">Gallery</button>
-            <button onClick={() => scrollToSection('contact')} className="text-white hover:text-gold transition-colors duration-300">Contact Us</button>
+            <button onClick={() => scrollToSection('home')} className="text-white hover:text-gold transition-colors duration-300">{t('home')}</button>
+            <button onClick={() => scrollToSection('about')} className="text-white hover:text-gold transition-colors duration-300">{t('aboutUs')}</button>
+            <button onClick={() => scrollToSection('menu')} className="text-white hover:text-gold transition-colors duration-300">{t('menu')}</button>
+            <button onClick={() => scrollToSection('gallery')} className="text-white hover:text-gold transition-colors duration-300">{t('gallery')}</button>
+            <button onClick={() => scrollToSection('contact')} className="text-white hover:text-gold transition-colors duration-300">{t('contactUs')}</button>
             <button className="bg-gold text-dark-bg px-6 py-2 rounded-full hover:bg-yellow-500 transition-colors duration-300 font-medium">
-              Reservations
+              {t('reservations')}
             </button>
           </div>
           
           {/* Language Switcher */}
           <div className="hidden md:flex items-center space-x-2">
             <Globe className="w-4 h-4 text-gold" />
-            <select className="bg-transparent text-white border-none outline-none text-sm">
+            <select 
+              value={language}
+              onChange={(e) => setLanguage(e.target.value as 'en' | 'ru' | 'az')}
+              className="bg-transparent text-white border-none outline-none text-sm"
+            >
               <option value="en" className="bg-dark-bg">English</option>
-              <option value="ge" className="bg-dark-bg">ქართული</option>
+              <option value="ru" className="bg-dark-bg">Русский</option>
+              <option value="az" className="bg-dark-bg">Azərbaycan</option>
             </select>
           </div>
 
@@ -64,19 +71,24 @@ export default function Navigation() {
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
           <div className="md:hidden mt-4 pb-4 space-y-4 border-t border-gray-700 pt-4">
-            <button onClick={() => scrollToSection('home')} className="block w-full text-left text-white hover:text-gold transition-colors duration-300">Home</button>
-            <button onClick={() => scrollToSection('about')} className="block w-full text-left text-white hover:text-gold transition-colors duration-300">About Us</button>
-            <button onClick={() => scrollToSection('menu')} className="block w-full text-left text-white hover:text-gold transition-colors duration-300">Menu</button>
-            <button onClick={() => scrollToSection('gallery')} className="block w-full text-left text-white hover:text-gold transition-colors duration-300">Gallery</button>
-            <button onClick={() => scrollToSection('contact')} className="block w-full text-left text-white hover:text-gold transition-colors duration-300">Contact Us</button>
+            <button onClick={() => scrollToSection('home')} className="block w-full text-left text-white hover:text-gold transition-colors duration-300">{t('home')}</button>
+            <button onClick={() => scrollToSection('about')} className="block w-full text-left text-white hover:text-gold transition-colors duration-300">{t('aboutUs')}</button>
+            <button onClick={() => scrollToSection('menu')} className="block w-full text-left text-white hover:text-gold transition-colors duration-300">{t('menu')}</button>
+            <button onClick={() => scrollToSection('gallery')} className="block w-full text-left text-white hover:text-gold transition-colors duration-300">{t('gallery')}</button>
+            <button onClick={() => scrollToSection('contact')} className="block w-full text-left text-white hover:text-gold transition-colors duration-300">{t('contactUs')}</button>
             <button className="w-full bg-gold text-dark-bg px-6 py-2 rounded-full hover:bg-yellow-500 transition-colors duration-300 font-medium">
-              Reservations
+              {t('reservations')}
             </button>
             <div className="flex items-center space-x-2 pt-2">
               <Globe className="w-4 h-4 text-gold" />
-              <select className="bg-transparent text-white border-none outline-none text-sm">
+              <select 
+                value={language}
+                onChange={(e) => setLanguage(e.target.value as 'en' | 'ru' | 'az')}
+                className="bg-transparent text-white border-none outline-none text-sm"
+              >
                 <option value="en" className="bg-dark-bg">English</option>
-                <option value="ge" className="bg-dark-bg">ქართული</option>
+                <option value="ru" className="bg-dark-bg">Русский</option>
+                <option value="az" className="bg-dark-bg">Azərbaycan</option>
               </select>
             </div>
           </div>

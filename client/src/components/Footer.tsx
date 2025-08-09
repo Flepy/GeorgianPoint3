@@ -1,6 +1,8 @@
 import { Twitter, Facebook, Instagram } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Footer() {
+  const { t } = useLanguage();
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -16,7 +18,7 @@ export default function Footer() {
           <div className="text-center md:text-left">
             <h3 className="text-3xl font-playfair font-bold text-gold mb-4">Georgian Point</h3>
             <p className="text-gray-200 mb-4">
-              Bringing authentic Georgian flavors to Baku with sophisticated dining and warm hospitality.
+              {t('footerDesc')}
             </p>
             {/* Social Media */}
             <div className="flex justify-center md:justify-start space-x-4">
@@ -34,28 +36,28 @@ export default function Footer() {
           
           {/* Quick Links */}
           <div className="text-center">
-            <h4 className="text-xl font-playfair font-bold text-gold mb-4">Quick Links</h4>
+            <h4 className="text-xl font-playfair font-bold text-gold mb-4">{t('quickLinks')}</h4>
             <ul className="space-y-2">
-              <li><button onClick={() => scrollToSection('menu')} className="text-gray-200 hover:text-gold transition-colors duration-300">Menu</button></li>
-              <li><button onClick={() => scrollToSection('gallery')} className="text-gray-200 hover:text-gold transition-colors duration-300">Gallery</button></li>
-              <li><button onClick={() => scrollToSection('contact')} className="text-gray-200 hover:text-gold transition-colors duration-300">Contact Us</button></li>
-              <li><button className="text-gray-200 hover:text-gold transition-colors duration-300">Reservations</button></li>
+              <li><button onClick={() => scrollToSection('menu')} className="text-gray-200 hover:text-gold transition-colors duration-300">{t('menu')}</button></li>
+              <li><button onClick={() => scrollToSection('gallery')} className="text-gray-200 hover:text-gold transition-colors duration-300">{t('gallery')}</button></li>
+              <li><button onClick={() => scrollToSection('contact')} className="text-gray-200 hover:text-gold transition-colors duration-300">{t('contactUs')}</button></li>
+              <li><button className="text-gray-200 hover:text-gold transition-colors duration-300">{t('reservations')}</button></li>
             </ul>
           </div>
           
           {/* Hours & Location */}
           <div className="text-center md:text-right">
-            <h4 className="text-xl font-playfair font-bold text-gold mb-4">Hours & Location</h4>
+            <h4 className="text-xl font-playfair font-bold text-gold mb-4">{t('hoursLocation')}</h4>
             <div className="space-y-2 text-gray-200">
-              <p>Landau 14, Baku, Azerbaijan</p>
-              <p>Daily 12:00 - 01:00</p>
-              <p>+994 50 997 06 06</p>
+              <p>{t('location')}</p>
+              <p>{t('hours')}</p>
+              <p>{t('phone')}</p>
             </div>
           </div>
         </div>
         
         <div className="border-t border-gray-600 pt-8 text-center">
-          <p className="text-gray-300">© 2024 Georgian Point. All rights reserved.</p>
+          <p className="text-gray-300">{t('copyright')}</p>
         </div>
       </div>
     </footer>

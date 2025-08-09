@@ -1,6 +1,8 @@
 import { ChevronLeft, ChevronRight, CheckCircle } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function About() {
+  const { t } = useLanguage();
   return (
     <section id="about" className="py-20 bg-dark-gray">
       <div className="container mx-auto px-6">
@@ -25,34 +27,34 @@ export default function About() {
           
           <div className="lg:w-1/2 space-y-6 animate-slideUp">
             <h2 className="text-4xl md:text-5xl font-playfair font-bold text-gold">
-              A Taste of Georgia in Baku
+              {t('aboutTitle')}
             </h2>
             
             <p className="text-gray-300 text-lg leading-relaxed">
-              Georgian Point brings you the authentic flavors of Georgian cuisine in a sophisticated, warm atmosphere. Our dimly-lit dining room features rich velvet textures, exposed brick accents, and an elevated sense of style that creates the perfect backdrop for an unforgettable dining experience.
+              {t('aboutText1')}
             </p>
             
             <p className="text-gray-300 text-lg leading-relaxed">
-              From traditional khinkali and khachapuri to premium wines and spirits, every dish is crafted with attention to detail and respect for Georgian culinary traditions.
+              {t('aboutText2')}
             </p>
             
             {/* Features */}
             <div className="grid grid-cols-2 gap-4 pt-6">
               <div className="flex items-center space-x-3">
                 <CheckCircle className="w-5 h-5 text-gold" />
-                <span className="text-gray-200">Traditional Recipes</span>
+                <span className="text-gray-200">{t('traditionalRecipes')}</span>
               </div>
               <div className="flex items-center space-x-3">
                 <CheckCircle className="w-5 h-5 text-gold" />
-                <span className="text-gray-200">Premium Ingredients</span>
+                <span className="text-gray-200">{t('premiumIngredients')}</span>
               </div>
               <div className="flex items-center space-x-3">
                 <CheckCircle className="w-5 h-5 text-gold" />
-                <span className="text-gray-200">Elegant Atmosphere</span>
+                <span className="text-gray-200">{t('elegantAtmosphere')}</span>
               </div>
               <div className="flex items-center space-x-3">
                 <CheckCircle className="w-5 h-5 text-gold" />
-                <span className="text-gray-200">Expert Chefs</span>
+                <span className="text-gray-200">{t('expertChefs')}</span>
               </div>
             </div>
           </div>

@@ -8,6 +8,13 @@ This is a restaurant website for Georgian Point, a Georgian cuisine restaurant l
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes (August 2025)
+
+- **Multilingual Support**: Added support for English, Russian, and Azerbaijani languages with complete translations
+- **Contact Information**: Updated phone number to +994 51 700 70 75
+- **Vercel Deployment**: Configured project for easy deployment on Vercel platform with proper build settings
+- **Client Separation**: Created separate client configuration for static site deployment
+
 ## System Architecture
 
 ### Frontend Architecture
