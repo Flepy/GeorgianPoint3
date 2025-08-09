@@ -28,27 +28,22 @@
    cd georgian-point
    \`\`\`
 
-2. Установите зависимости:
-   \`\`\`bash
-   npm install
-   cd client
-   npm install
-   cd ..
-   \`\`\`
-
-3. Создайте проект на Vercel:
+2. Создайте проект на Vercel:
    - Зайдите на [vercel.com](https://vercel.com)
    - Нажмите "New Project"
    - Импортируйте ваш GitHub репозиторий
-   - Vercel автоматически определит настройки сборки
+   - Vercel автоматически определит настройки из \`vercel.json\`
 
-4. Настройки проекта на Vercel:
-   - **Framework Preset**: Vite
-   - **Root Directory**: \`client\`
-   - **Build Command**: \`npm run build\`
-   - **Output Directory**: \`dist\`
+3. Настройки проекта (автоматические):
+   - **Build Command**: \`cd client && npm install && npm run build\`
+   - **Output Directory**: \`client/dist\`
+   - **Framework**: Vite (определяется автоматически)
 
-5. Разверните проект нажав "Deploy"
+4. Разверните проект нажав "Deploy"
+
+### Важно
+- Убедитесь, что в \`client/package.json\` нет проблемных зависимостей
+- Проект настроен для статического развертывания без серверной части
 
 ## Локальная разработка
 
